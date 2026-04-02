@@ -1,13 +1,13 @@
-# 💬 AI Chat App with Streaming
+# 💬 AI Chat App with Groq Streaming
 
-A modern, real-time AI chat application built with React, TypeScript, and Tailwind CSS. Built with streaming responses for a smooth, interactive experience.
+A modern, real-time AI chat application built with React, TypeScript, and Tailwind CSS. Powered by Groq's ultra-fast LLaMA 3.3 model for free, streaming responses.
 
 ## 🎯 Features
 
-- ✅ **Real-time Streaming** - Responses appear letter-by-letter (not all at once)
+- ✅ **Real-time Streaming** - Responses appear letter-by-letter using Groq's fast API
 - ✅ **Chat History** - All conversations kept in memory during session
-- ✅ **Beautiful UI** - Clean, modern interface with Tailwind CSS
-- ✅ **Dual API Support** - Works with Groq 
+- ✅ **Beautiful UI** - Clean, modern interface with Tailwind CSS and Groq-inspired design
+- ✅ **Free Groq API** - No costs, powered by LLaMA 3.3 model
 - ✅ **Error Handling** - Graceful error messages and recovery
 - ✅ **Loading States** - Visual feedback during API calls
 - ✅ **Responsive Design** - Works on desktop, tablet, mobile
@@ -15,9 +15,9 @@ A modern, real-time AI chat application built with React, TypeScript, and Tailwi
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js v16+ 
+- Node.js v16+
 - npm or yarn
-- An API key from Groq or Anthropic
+- A free API key from [Groq](https://console.groq.com/)
 
 ### Installation
 
@@ -32,33 +32,31 @@ cd ai-chat-app
 npm install
 ```
 
-3. Create `.env.local` file (copy from `.env.local.example`):
-```bash
-# For groq
-VITE_API_TYPE=groq
-VITE_GROQ_API_KEY=your_api_key_here
+3. Get your free Groq API key:
+   - Visit [Groq Console](https://console.groq.com/)
+   - Sign up for a free account
+   - Create a new API key
 
-# For Claude (alternative)
-# VITE_API_TYPE=anthropic
-# VITE_ANTHROPIC_API_KEY=your_api_key_here
+4. Create `.env.local` file:
+```bash
+VITE_GROQ_API_KEY=your_groq_api_key_here
 ```
 
-4. Start the development server:
+5. Start the development server:
 ```bash
 npm run dev
 ```
 
-5. Open http://localhost:5173 in your browser
+6. Open http://localhost:5173 in your browser
 
 ## 📚 Documentation
 
 For **complete step-by-step setup guide**: See [SETUP.md](./SETUP.md)
 
 This includes:
-- Detailed explanation of streaming
-- How to get API keys
+- Detailed Groq API setup
+- How to customize the LLaMA model
 - Architecture overview
-- Customization options
 - Troubleshooting tips
 - Deployment guides
 
@@ -67,7 +65,7 @@ This includes:
 - **Frontend**: React 19 + TypeScript
 - **Styling**: Tailwind CSS
 - **Build**: Vite
-- **APIs**: Groq / Anthropic Claude
+- **AI API**: Groq (LLaMA 3.3 model)
 - **Streaming**: Web API ReadableStream
 
 ## 📁 Project Structure
@@ -78,11 +76,11 @@ src/
 │   ├── ChatContainer.tsx    # Main chat component (logic & state)
 │   └── Message.tsx          # Individual message display
 ├── api/
-│   └── streaming.ts         # API handlers for streaming responses
+│   └── streaming.ts         # Groq API handlers for streaming responses
 ├── types/
 │   └── index.ts             # TypeScript interfaces
 ├── App.tsx                  # App entry point
-└── App.css                  # Styles
+└── App.css                  # Styles with Groq color scheme
 ```
 
 ## 🔑 How Streaming Works
@@ -96,7 +94,13 @@ User: "Hello"
 AI: "Hello! How can I help?" [appears all at once]
 ```
 
-### With Streaming ✨
+### With Groq Streaming ✨
+```
+User: "Hello"
+AI: "H" [instant] "e" [instant] "l" [instant] "l" [instant] "o" [instant] "!" [instant] " How can I help?" [streaming continues...]
+```
+
+The streaming happens through Groq's fast API, making conversations feel natural and responsive.
 ```
 User: "Hello"
 AI: "Hello!" [instant]
