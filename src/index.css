@@ -1,0 +1,16 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+@import "tailwindcss";
+
+/* Groq Color Palette */
+:root {
+  --groq-primary: #a78bfa;
+  --groq-secondary: #06b6d4;
+  --groq-accent: #7c3aed;
+  --groq-dark: #0f0f23;
+  --groq-darker: #0a0a17;
+  --primary-gradient: linear-gradient(135deg, #a78bfa 0%, #06b6d4 100%);
+  --dark-bg: #0f0f23;
+  --card-bg: #1a1a2e;
+}
